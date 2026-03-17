@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1080">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 1080px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      padding: 40px 80px 100px 100px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* 배경 스타일 */
+    .bg-dark {
+      background: #0A0F1C;
+      color: #FFFFFF;
+    }
+
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #0066FF 0%, #00D4FF 100%);
+      color: #FFFFFF;
+    }
+
+    .bg-gradient-purple {
+      background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+      color: #FFFFFF;
+    }
+
+    .bg-gradient-accent {
+      background: linear-gradient(135deg, #FF6B00 0%, #FF9500 100%);
+      color: #FFFFFF;
+    }
+
+    /* 레이아웃 */
+    .layout-centered {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .layout-left {
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .layout-top {
+      justify-content: flex-start;
+      padding-top: 120px;
+    }
+
+    /* 타이포그래피 (v2.1 - 가독성 강화) */
+    .title-hero {
+      font-size: 100px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    .title-main {
+      font-size: 100px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    .title-sub {
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 16px;
+      opacity: 0.9;
+    }
+
+    .body-text {
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-top: 24px;
+    }
+
+    .stat-number {
+      font-size: 160px;
+      font-weight: 900;
+      line-height: 0.95;
+      color: #FFD700;
+    }
+
+    .stat-label {
+      font-size: 40px;
+      font-weight: 500;
+      margin-top: 16px;
+      opacity: 0.8;
+    }
+
+    /* 배지 */
+    .badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .badge-breaking {
+      background: #FF4444;
+      color: #FFFFFF;
+    }
+
+    .badge-new {
+      background: #00D4FF;
+      color: #0A0F1C;
+    }
+
+    .badge-update {
+      background: #7C3AED;
+      color: #FFFFFF;
+    }
+
+    /* 리스트 (v2.1) */
+    .point-list {
+      list-style: none;
+      margin-top: 32px;
+    }
+
+    .point-list li {
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.5;
+      padding: 16px 0;
+      padding-left: 50px;
+      position: relative;
+    }
+
+    .point-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #FFD700;
+    }
+
+    /* 카드 */
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 32px;
+      margin-top: 24px;
+    }
+
+    /* 페이지 인디케이터 */
+    .page-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+
+    .page-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .page-dot.active {
+      background: #FFFFFF;
+    }
+
+    /* 로고 */
+    .logo {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      font-size: 18px;
+      font-weight: 600;
+      opacity: 0.7;
+    }
+
+    /* 하이라이트 */
+    .highlight {
+      color: #00D4FF;
+    }
+
+    .highlight-box {
+      background: rgba(0, 212, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide bg-gradient-primary layout-centered">
+    <!-- 배지 -->
+    <span class="badge badge-breaking">BREAKING</span>
+
+    <!-- 제목 -->
+    <h1 class="title-hero">GPT-5 나온다고?</h1>
+
+    <!-- 부제목 (선택) -->
+    <p class="title-sub">OpenAI가 발표한 차세대 모델</p>
+
+    <!-- 페이지 인디케이터 -->
+    <div class="page-indicator">
+      <span class="page-dot active"></span>
+      <span class="page-dot"></span>
+      <span class="page-dot"></span>
+      <span class="page-dot"></span>
+      <span class="page-dot"></span>
+    </div>
+
+    <!-- 로고 -->
+    <div class="logo">AI News Daily</div>
+  </div>
+</body>
+</html>

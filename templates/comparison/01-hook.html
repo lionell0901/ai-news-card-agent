@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1080">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Pretendard', -apple-system, sans-serif;
+    }
+    .slide {
+      width: 100%;
+      height: 100%;
+      background: #0A0F1C;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px;
+      position: relative;
+    }
+    .vs-container {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .competitor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .competitor-icon {
+      width: 120px;
+      height: 120px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+    }
+    .competitor-name {
+      color: #FFFFFF;
+      font-size: 32px;
+      font-weight: 700;
+    }
+    .vs-badge {
+      background: linear-gradient(135deg, #FF6B00 0%, #FF9500 100%);
+      color: #FFFFFF;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .title {
+      color: #FFFFFF;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    .subtitle {
+      color: rgba(255,255,255,0.6);
+      font-size: 22px;
+      font-weight: 400;
+    }
+    .page-indicator {
+      position: absolute;
+      bottom: 50px;
+      display: flex;
+      gap: 12px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+    }
+    .dot.active { background: #FFFFFF; }
+    .logo {
+      position: absolute;
+      bottom: 50px;
+      right: 60px;
+      color: rgba(255,255,255,0.5);
+      font-size: 18px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="vs-container">
+      <div class="competitor">
+        <div class="competitor-icon">{{ICON_A}}</div>
+        <span class="competitor-name">{{NAME_A}}</span>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="competitor">
+        <div class="competitor-icon">{{ICON_B}}</div>
+        <span class="competitor-name">{{NAME_B}}</span>
+      </div>
+    </div>
+
+    <h1 class="title">{{TITLE}}</h1>
+    <p class="subtitle">{{SUBTITLE}}</p>
+
+    <div class="page-indicator">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+    <div class="logo">AI News Daily</div>
+  </div>
+</body>
+</html>

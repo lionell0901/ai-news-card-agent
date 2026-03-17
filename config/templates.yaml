@@ -1,0 +1,217 @@
+# 카드뉴스 템플릿 설정
+# 콘텐츠 유형별 슬라이드 구조 정의
+
+templates:
+  # 속보형: 빠르게 핵심만 전달
+  breaking:
+    name: "속보형"
+    description: "빅테크 발표, 중대 업데이트용"
+    slides: 3-5
+    mood: "urgent"
+    structure:
+      - slide: 1
+        type: "hook"
+        layout: "centered"
+        elements:
+          - badge: "BREAKING"
+          - title: "hero"
+        example:
+          title: "GPT-5 발표됐다"
+
+      - slide: 2
+        type: "core"
+        layout: "list"
+        elements:
+          - title: "title"
+          - points: 3
+        example:
+          title: "핵심 3가지"
+          points:
+            - "1. 멀티모달 네이티브"
+            - "2. 100만 토큰 컨텍스트"
+            - "3. 실시간 웹 연동"
+
+      - slide: 3
+        type: "impact"
+        layout: "centered"
+        elements:
+          - title: "title"
+          - body: "body"
+        example:
+          title: "이게 왜 중요해?"
+          body: "기존 GPT-4 대비 모든 면에서 업그레이드"
+
+      - slide: 4
+        type: "cta"
+        layout: "centered"
+        optional: true
+        elements:
+          - title: "title"
+          - cta: "팔로우/저장"
+
+  # 설명형: 개념/기술 쉽게 풀어서
+  explainer:
+    name: "설명형"
+    description: "새 기술, 복잡한 개념 설명용"
+    slides: 7-10
+    mood: "educational"
+    structure:
+      - slide: 1
+        type: "hook"
+        layout: "centered"
+        elements:
+          - title: "hero"
+          - subtitle: "optional"
+        example:
+          title: "RAG가 뭐야?"
+          subtitle: "요즘 AI 개발자들이 다 쓴다는데"
+
+      - slide: 2
+        type: "context"
+        layout: "left"
+        elements:
+          - title: "title"
+          - body: "body"
+        example:
+          title: "먼저 문제를 보자"
+          body: "ChatGPT는 2021년까지만 안다"
+
+      - slide: 3-5
+        type: "explanation"
+        layout: "left"
+        repeat: true
+        elements:
+          - step_number: true
+          - title: "title"
+          - body: "body"
+          - visual: "icon/illustration"
+
+      - slide: 6
+        type: "example"
+        layout: "split"
+        elements:
+          - title: "title"
+          - before_after: true
+
+      - slide: 7
+        type: "summary"
+        layout: "list"
+        elements:
+          - title: "정리하면"
+          - points: 3
+
+      - slide: 8
+        type: "cta"
+        layout: "centered"
+
+  # 비교형: A vs B 또는 Before/After
+  comparison:
+    name: "비교형"
+    description: "모델 비교, 기능 비교용"
+    slides: 5-7
+    mood: "analytical"
+    structure:
+      - slide: 1
+        type: "hook"
+        layout: "centered"
+        elements:
+          - title: "hero"
+          - vs_badge: true
+        example:
+          title: "GPT-4 vs Claude 3"
+
+      - slide: 2
+        type: "intro_a"
+        layout: "left"
+        elements:
+          - label: "A"
+          - title: "title"
+          - key_points: 3
+
+      - slide: 3
+        type: "intro_b"
+        layout: "left"
+        elements:
+          - label: "B"
+          - title: "title"
+          - key_points: 3
+
+      - slide: 4
+        type: "comparison_table"
+        layout: "split"
+        elements:
+          - comparison_rows: 4-5
+
+      - slide: 5
+        type: "verdict"
+        layout: "centered"
+        elements:
+          - title: "결론"
+          - recommendation: true
+
+      - slide: 6
+        type: "cta"
+        layout: "centered"
+
+  # 트렌드형: Top N, 리스트형
+  trend:
+    name: "트렌드형"
+    description: "주간 요약, 랭킹, 모음용"
+    slides: 5-8
+    mood: "trendy"
+    structure:
+      - slide: 1
+        type: "hook"
+        layout: "centered"
+        elements:
+          - title: "hero"
+          - period_badge: true
+        example:
+          title: "이번주 AI 뉴스 TOP 5"
+
+      - slide: 2-6
+        type: "item"
+        layout: "left"
+        repeat: true
+        elements:
+          - rank_number: true
+          - title: "title"
+          - body: "body"
+          - source: "optional"
+
+      - slide: 7
+        type: "summary"
+        layout: "centered"
+        elements:
+          - title: "다음주도 기대해!"
+
+      - slide: 8
+        type: "cta"
+        layout: "centered"
+
+# 슬라이드 요소 제한
+constraints:
+  title:
+    min_chars: 5
+    max_chars: 25
+    max_lines: 2
+
+  body:
+    min_chars: 10
+    max_chars: 60
+    max_lines: 3
+
+  points:
+    max_per_slide: 4
+    max_chars_each: 30
+
+  stat:
+    number_max_chars: 8
+    label_max_chars: 15
+
+# 슬라이드 전환 권장사항
+transitions:
+  - "hook → context: 문제 인식 유도"
+  - "context → core: 해결책 제시"
+  - "core → impact: 의미 부여"
+  - "impact → cta: 행동 유도"

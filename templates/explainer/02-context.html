@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1080">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Pretendard', -apple-system, sans-serif;
+    }
+    .slide {
+      width: 100%;
+      height: 100%;
+      background: #0A0F1C;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px;
+      position: relative;
+    }
+    .section-num {
+      color: #00D4FF;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .title {
+      color: #FFFFFF;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 40px;
+    }
+    .content-box {
+      background: rgba(255,255,255,0.05);
+      border-left: 4px solid #00D4FF;
+      padding: 32px;
+      border-radius: 0 16px 16px 0;
+    }
+    .content-text {
+      color: rgba(255,255,255,0.9);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    .highlight {
+      color: #00D4FF;
+      font-weight: 600;
+    }
+    .icon-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .icon-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.7);
+      font-size: 18px;
+    }
+    .icon-item span:first-child {
+      font-size: 28px;
+    }
+    .page-indicator {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+    }
+    .dot.active { background: #FFFFFF; }
+    .logo {
+      position: absolute;
+      bottom: 50px;
+      right: 60px;
+      color: rgba(255,255,255,0.5);
+      font-size: 18px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <span class="section-num">01 / 배경</span>
+    <h2 class="title">{{TITLE}}</h2>
+
+    <div class="content-box">
+      <p class="content-text">{{CONTENT}}</p>
+    </div>
+
+    <div class="icon-row">
+      <div class="icon-item">
+        <span>🤔</span>
+        <span>{{CONTEXT_1}}</span>
+      </div>
+      <div class="icon-item">
+        <span>❓</span>
+        <span>{{CONTEXT_2}}</span>
+      </div>
+    </div>
+
+    <div class="page-indicator">
+      <span class="dot"></span>
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+    <div class="logo">AI News Daily</div>
+  </div>
+</body>
+</html>

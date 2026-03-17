@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1080">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Pretendard', -apple-system, sans-serif;
+    }
+    .slide {
+      width: 100%;
+      height: 100%;
+      background: #0A0F1C;
+      display: flex;
+      flex-direction: column;
+      padding: 60px;
+      position: relative;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      padding: 0 20px;
+    }
+    .header-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-icon {
+      font-size: 32px;
+    }
+    .header-name {
+      color: #FFFFFF;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .header-name.a { color: #0066FF; }
+    .header-name.b { color: #00D4FF; }
+    .vs-small {
+      color: rgba(255,255,255,0.5);
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .compare-table {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .compare-row {
+      background: rgba(255,255,255,0.03);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+    .cell {
+      font-size: 22px;
+      font-weight: 500;
+    }
+    .cell.a {
+      color: #FFFFFF;
+      text-align: right;
+    }
+    .cell.b {
+      color: #FFFFFF;
+      text-align: left;
+    }
+    .cell.winner {
+      color: #00D4FF;
+      font-weight: 700;
+    }
+    .category {
+      color: rgba(255,255,255,0.5);
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(255,255,255,0.05);
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .page-indicator {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+    }
+    .dot.active { background: #FFFFFF; }
+    .logo {
+      position: absolute;
+      bottom: 50px;
+      right: 60px;
+      color: rgba(255,255,255,0.5);
+      font-size: 18px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="header">
+      <div class="header-item">
+        <span class="header-icon">{{ICON_A}}</span>
+        <span class="header-name a">{{NAME_A}}</span>
+      </div>
+      <span class="vs-small">비교</span>
+      <div class="header-item">
+        <span class="header-name b">{{NAME_B}}</span>
+        <span class="header-icon">{{ICON_B}}</span>
+      </div>
+    </div>
+
+    <div class="compare-table">
+      <div class="compare-row">
+        <span class="cell a {{WINNER_1}}">{{VALUE_A1}}</span>
+        <span class="category">{{CAT_1}}</span>
+        <span class="cell b {{WINNER_1B}}">{{VALUE_B1}}</span>
+      </div>
+      <div class="compare-row">
+        <span class="cell a {{WINNER_2}}">{{VALUE_A2}}</span>
+        <span class="category">{{CAT_2}}</span>
+        <span class="cell b {{WINNER_2B}}">{{VALUE_B2}}</span>
+      </div>
+      <div class="compare-row">
+        <span class="cell a {{WINNER_3}}">{{VALUE_A3}}</span>
+        <span class="category">{{CAT_3}}</span>
+        <span class="cell b {{WINNER_3B}}">{{VALUE_B3}}</span>
+      </div>
+      <div class="compare-row">
+        <span class="cell a {{WINNER_4}}">{{VALUE_A4}}</span>
+        <span class="category">{{CAT_4}}</span>
+        <span class="cell b {{WINNER_4B}}">{{VALUE_B4}}</span>
+      </div>
+    </div>
+
+    <div class="page-indicator">
+      <span class="dot"></span>
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+    <div class="logo">AI News Daily</div>
+  </div>
+</body>
+</html>

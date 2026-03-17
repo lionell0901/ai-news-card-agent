@@ -1,0 +1,147 @@
+# AI 뉴스 소스 설정
+# 신뢰도 등급: A(공식) > B(테크미디어) > C(커뮤니티)
+
+sources:
+  # A등급: 공식 소스 (검증 불필요)
+  tier_a:
+    - name: "OpenAI Blog"
+      url: "https://openai.com/blog"
+      type: "official"
+      keywords: ["GPT", "ChatGPT", "DALL-E", "Sora"]
+      language: "en"
+
+    - name: "Anthropic News"
+      url: "https://www.anthropic.com/news"
+      type: "official"
+      keywords: ["Claude", "Constitutional AI"]
+      language: "en"
+
+    - name: "Google AI Blog"
+      url: "https://blog.google/technology/ai/"
+      type: "official"
+      keywords: ["Gemini", "Bard", "PaLM"]
+      language: "en"
+
+    - name: "Meta AI"
+      url: "https://ai.meta.com/blog/"
+      type: "official"
+      keywords: ["LLaMA", "SAM", "Segment Anything"]
+      language: "en"
+
+    - name: "arXiv cs.AI"
+      url: "https://arxiv.org/list/cs.AI/recent"
+      type: "paper"
+      keywords: ["research", "paper"]
+      language: "en"
+
+  # B등급: 테크 미디어 (교차검증 권장)
+  tier_b:
+    - name: "TechCrunch AI"
+      url: "https://techcrunch.com/category/artificial-intelligence/"
+      type: "media"
+      reliability: 0.85
+      language: "en"
+
+    - name: "VentureBeat AI"
+      url: "https://venturebeat.com/ai/"
+      type: "media"
+      reliability: 0.85
+      language: "en"
+
+    - name: "The Verge AI"
+      url: "https://www.theverge.com/ai-artificial-intelligence"
+      type: "media"
+      reliability: 0.8
+      language: "en"
+
+    - name: "MIT Technology Review"
+      url: "https://www.technologyreview.com/topic/artificial-intelligence/"
+      type: "media"
+      reliability: 0.9
+      language: "en"
+
+    - name: "긱뉴스"
+      url: "https://news.hada.io"
+      type: "aggregator"
+      reliability: 0.75
+      language: "ko"
+
+    - name: "요즘IT"
+      url: "https://yozm.wishket.com/magazine/"
+      type: "media"
+      reliability: 0.75
+      language: "ko"
+
+  # C등급: 커뮤니티 (필수 검증)
+  tier_c:
+    - name: "Reddit r/MachineLearning"
+      url: "https://reddit.com/r/MachineLearning"
+      type: "community"
+      reliability: 0.6
+      requires_verification: true
+
+    - name: "Hacker News"
+      url: "https://news.ycombinator.com"
+      type: "community"
+      reliability: 0.65
+      requires_verification: true
+
+    - name: "X/Twitter AI"
+      type: "social"
+      reliability: 0.5
+      requires_verification: true
+      accounts:
+        - "@OpenAI"
+        - "@AnthropicAI"
+        - "@GoogleAI"
+        - "@ylecun"
+        - "@kaboris"
+
+# 검색 키워드 프리셋
+search_presets:
+  daily:
+    - "AI 발표 today"
+    - "AI launch announcement"
+    - "새로운 AI 모델"
+
+  weekly:
+    - "AI 트렌드 이번주"
+    - "AI news this week"
+    - "AI 업데이트"
+
+  topics:
+    llm:
+      - "GPT 업데이트"
+      - "Claude 새 버전"
+      - "Gemini 발표"
+      - "LLM benchmark"
+
+    image:
+      - "이미지 생성 AI"
+      - "Midjourney update"
+      - "DALL-E 3"
+      - "Stable Diffusion"
+
+    video:
+      - "영상 생성 AI"
+      - "Sora OpenAI"
+      - "AI video generation"
+
+    agent:
+      - "AI 에이전트"
+      - "autonomous AI"
+      - "AI coding assistant"
+
+# 필터 설정
+filters:
+  time_range:
+    hot: "24h"
+    recent: "7d"
+    archive: "30d"
+
+  min_reliability: 0.6
+
+  exclude_keywords:
+    - "광고"
+    - "sponsored"
+    - "프로모션"
