@@ -1,7 +1,46 @@
 # AI News Card v2.0 - 카드뉴스 자동 생성 에이전트
 
-AI 최신 트렌드를 카드뉴스로 자동 생성하는 에이전트 시스템입니다.
-**2025 인스타그램 트렌드를 반영한 미니멀 디자인**을 적용합니다.
+AI 최신 트렌드를 카드뉴스로 자동 생성하는 **Claude Code 멀티 에이전트 파이프라인**입니다.
+10개 서브에이전트가 뉴스 수집 → 팩트체크 → 기획 → 디자인 → 렌더링 → QA → 배포까지 자동 처리합니다.
+
+## Setup
+
+### 1. 사전 요구사항
+
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) 설치 및 인증
+- Playwright MCP 서버 설정 (카드 렌더링용)
+
+### 2. 설치
+
+```bash
+# 레포 클론
+git clone https://github.com/lionell0901/ai-news-card-agent.git
+
+# Claude Code 에이전트 디렉토리로 복사
+cp -r ai-news-card-agent ~/.claude/agents/ai-news-card
+```
+
+### 3. 브랜드 커스터마이징
+
+`config/brand-guide.yaml`에서 브랜드 정보를 수정하세요:
+
+```yaml
+brand:
+  name: "내 브랜드명"
+  tagline: "내 태그라인"
+```
+
+### 4. 실행
+
+```bash
+# Claude Code에서 자연어로 호출
+카드뉴스 만들어줘: GPT-5 발표
+
+# 자동 모드 (체크포인트 생략)
+카드뉴스 만들어줘 --auto: GPT-5 발표
+```
+
+---
 
 ## v2.0 주요 변경사항
 
@@ -66,7 +105,7 @@ forbidden:
 ### 레이아웃
 ```
 ┌─────────────────────┐
-│ AI 튜터 디노        │ ← 로고 (좌상단)
+│ YOUR_BRAND_NAME     │ ← 로고 (좌상단)
 │                     │
 │    [이미지 영역]    │ ← 55%
 │                     │

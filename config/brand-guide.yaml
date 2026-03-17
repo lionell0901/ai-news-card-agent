@@ -2,8 +2,8 @@
 # 2025 인스타그램 카드뉴스 트렌드 반영
 
 brand:
-  name: "AI 튜터 디노"
-  tagline: "매일 만나는 AI 트렌드"
+  name: "YOUR_BRAND_NAME"          # 여기에 브랜드명 입력
+  tagline: "YOUR_TAGLINE"             # 여기에 태그라인 입력
   logo:
     position: "top-left"
     font_size: 24

@@ -58,7 +58,7 @@ required:
 ## 브랜드 가이드라인
 
 ```yaml
-브랜드명: AI 튜터 디노
+브랜드명: YOUR_BRAND_NAME              # config/brand-guide.yaml 참조
 로고_위치: 좌측 상단 (top: 40px, left: 40px)
 로고_스타일: 24px, weight 800, 흰색
 
@@ -223,7 +223,7 @@ required:
 </head>
 <body>
   <div class="slide">
-    <div class="brand-logo">AI 튜터 디노</div>
+    <div class="brand-logo">YOUR_BRAND_NAME</div>
     <!-- <div class="page-indicator">1/7</div> -->
 
     <div class="image-area">
@@ -589,7 +589,7 @@ BACKGROUND_IMAGE_RULE:
     width: 100%; height: 100%;
     background: rgba(0, 0, 0, 0.7);
   "></div>
-  <div class="brand-logo">AI 튜터 디노</div>
+  <div class="brand-logo">YOUR_BRAND_NAME</div>
   <div class="content" style="position: relative; z-index: 1;">
     <!-- 텍스트 콘텐츠 -->
   </div>

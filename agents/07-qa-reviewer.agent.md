@@ -125,7 +125,7 @@ brand_checks:
 
   brand_name:
     check: "브랜드명"
-    rule: "AI 튜터 디노"
+    rule: "YOUR_BRAND_NAME"              # config/brand-guide.yaml과 일치해야 함
     severity: "minor"
 ```
 

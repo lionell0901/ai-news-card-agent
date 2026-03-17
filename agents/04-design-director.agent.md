@@ -43,13 +43,13 @@ required:
 
 ---
 
-## 브랜드 가이드라인: AI 튜터 디노
+## 브랜드 가이드라인
 
 ```yaml
-브랜드명: AI 튜터 디노
+브랜드명: YOUR_BRAND_NAME              # config/brand-guide.yaml 참조
 로고_위치: 좌측 상단 고정 (top: 40px, left: 40px)
 로고_스타일: 24px, weight 800, 흰색
-톤앤매너: 전문적이면서 친근한 AI/테크 교육 채널
+톤앤매너: 전문적이면서 친근한 교육 채널
 ```
 
 ---
@@ -268,7 +268,7 @@ allowed_decorations:
     },
     "global_elements": {
       "logo": {
-        "content": "AI 튜터 디노",
+        "content": "YOUR_BRAND_NAME",
         "position": "top-left",
         "top": 40,
         "left": 40,
